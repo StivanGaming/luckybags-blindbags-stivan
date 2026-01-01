@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stivan Lucky Block – Lucky Bags</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --blue:#1e40af; --lightblue:#bfdbfe; --black:#111; --white:#fff; }
+body{ margin:0; font-family:'Roboto',Arial,sans-serif; background: var(--white); color: var(--black); line-height:1.6; }
+header{ padding:80px 20px 30px; text-align:center; background: linear-gradient(to bottom,var(--lightblue),#eaf2ff); }
+header h1{ font-size:42px; margin:0; font-weight:700; }
+nav{ display:flex; justify-content:center; flex-wrap:wrap; gap:20px; background-color:var(--blue); padding:16px 0; }
+nav a{ color:white; text-decoration:none; font-weight:500; padding:10px 16px; border-radius:6px; transition:all 0.3s ease; }
+nav a:hover{ background-color: rgba(255,255,255,0.2); }
+main{ max-width:600px; margin:60px auto; padding:0 20px; text-align:center; }
+img{ width:100%; height:auto; border-radius:8px; margin-bottom:20px; }
+p{ font-size:18px; margin-bottom:15px; }
+.price{ font-weight:700; font-size:20px; margin-bottom:15px; }
+button{ background-color:var(--blue); color:white; font-size:18px; padding:12px 24px; border:none; border-radius:6px; cursor:pointer; transition:all 0.3s ease; }
+button:hover{ background-color:#16367a; }
+footer{ border-top:1px solid #ccc; padding:25px; text-align:center; color:#555; margin-top:40px; }
+</style>
+</head>
+<body>
+<header>
+<h1>Stivan Lucky Block</h1>
+<nav>
+  <a href="https://stivangaming.github.io/luckybags-home/">Home</a>
+  <a href="https://stivangaming.github.io/luckybags-blindbags/">Blind Bags</a>
+  <a href="https://stivangaming.github.io/luckybags-Info/">Information</a>
+  <a href="https://stivangaming.github.io/luckybags-about/">Über mich</a>
+</nav>
+</header>
+
+<main>
+<img src="https://i.ibb.co/bgyqX8qQ/Untitled17-20251205172721.png" alt="Stivan Lucky Block">
+<p>Dies ist der <strong>Stivan Lucky Block</strong>. Eine einzigartige Überraschungstüte für alle Fans!</p>
+<p class="price">Originalpreis: 6 € | Rabatt: 100% | Preis: 0 €</p>
+<button onclick="sendOrder('Stivan Lucky Block')">Kaufen (kostenlos!)</button>
+
+<script>
+function sendOrder(bag){
+  fetch("https://discord.com/api/webhooks/1456322207188783286/hzQvrNCTVumgYo04pBVRapWjSWEmkw8EO64s8p2Olvk-epr_F9bavSGBQmvCI9P8mRTJ", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: `🔔 **Lucky Bags Bestellung:** ${bag}` })
+  });
+  alert("Deine Anfrage wurde gesendet!\nWarte bis zum nächsten Schultag und treffe mich in der Pause, um deine Tasche zu bekommen!");
+}
+</script>
+
+</main>
+
+<footer>© 2025 Lucky Bags</footer>
+</body>
+</html>
